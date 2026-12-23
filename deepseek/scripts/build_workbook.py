@@ -532,19 +532,22 @@ ws.column_dimensions["E"].width = 56
 ws.column_dimensions["F"].width = 16
 section(ws, 4, "A. 角色与增量 FTE（推荐方案 B）", 6)
 header_row(ws, 5, ["角色 / 能力", "建议增量 FTE", "边界说明", "", "", ""], widths=[32, 17, 21, 21, 56, 16], height=28)
+ws.merge_cells("C5:E5")
 roles = [
     ["平台 / DevEx 工程师", 1.0, "负责 SCM/CI 集成、规则、账本、看板；核心"],
     ["QA / 评测工程师", 0.5, "测试策略、私测、标注、Judge 校准、抽检"],
     ["数据 / 度量接口人", 0.2, "事件模型、指标口径、看板、调查"],
     ["安全代表", 0.2, "安全基线、威胁建模、例外共签、流水线安全"],
-    ["产品 / 变革负责人", 0.3, "路线、跨组协调、推广、汇报；建议赵云飞"],
+    ["产品 / 变革负责人", 0.3, "路线、跨组协调、推广、汇报；建议软件工程师zyf"],
 ]
 r = 6
 for name, fte, desc in roles:
     write_row(ws, r, [name, fte, desc, "", "", ""], height=28)
+    ws.merge_cells(start_row=r, start_column=3, end_row=r, end_column=5)
     ws.cell(r, 2).fill = fill(INPUT_FILL); ws.cell(r, 2).number_format = "0.0"
     r += 1
 write_row(ws, 11, ["合计", "=SUM(B6:B10)", "推荐方案 B 约 2.2 FTE；另需各组规则管家约 10%—20% 工时", "", "", ""], height=29, fill_hex=AUTO_FILL)
+ws.merge_cells("C11:E11")
 ws.cell(11, 1).font = Font(name=FONT, size=11, bold=True, color=NAVY)
 ws.cell(11, 2).font = Font(name=FONT, size=14, bold=True, color=GREEN)
 
